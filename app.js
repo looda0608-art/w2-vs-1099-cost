@@ -176,7 +176,7 @@
 
   function drawCard(r) {
     var c = $("exportCanvas"), g = c.getContext("2d");
-    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif';
     var grad = g.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, "#0b1e3f"); grad.addColorStop(1, "#08343a");
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
