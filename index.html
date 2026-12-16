@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-2 vs 1099 True Cost Calculator 2026–2027 — LoodaTools</title>
+<meta name="description" content="What a hire really costs: employer FICA, FUTA, state unemployment, benefits and PTO for a W-2 employee against a 1099 contractor, with the break-even hourly rate.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/w2-vs-1099-cost/">
+<meta name="theme-color" content="#f5f7fb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="W-2 employee vs 1099 contractor — the true cost, 2026 and 2027">
+<meta property="og:description" content="Employer FICA, FUTA with the credit the state rate actually buys, state unemployment, benefits and PTO against a contractor rate, with the break-even multiplier.">
+<meta property="og:url" content="https://loodatools.com/w2-vs-1099-cost/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/w2-vs-1099-cost/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="W-2 employee versus 1099 contractor true cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="W-2 vs 1099 true cost — 2026 / 2027">
+<meta name="twitter:description" content="The full employer cost of a W-2 hire against a 1099 contractor, and the break-even rate.">
+<meta name="twitter:image" content="https://loodatools.com/w2-vs-1099-cost/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216c">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/w2-vs-1099-cost/#app",
+      "name": "W-2 Employee vs 1099 Contractor True Cost Calculator",
+      "url": "https://loodatools.com/w2-vs-1099-cost/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Computes the full annual employer cost of a W-2 employee for tax year 2026 or 2027 — employer Social Security up to the wage base, Medicare, FUTA with the credit limited to the state contributions actually paid, state unemployment on the 2026 or 2027 taxable wage base, health insurance, 401(k) match, workers compensation, payroll overhead and paid time off — against the total spend on a 1099 contractor, with the break-even contractor hourly rate and multiplier.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Employer FICA 7.65% with the Social Security wage base $184,500 (2026) and $192,300 (2027)",
+        "FUTA 6.0% on the first $7,000 with the credit limited to the state contributions paid",
+        "State unemployment for CA, TX, NY, FL, WA, MA and NJ on 2026 and 2027 wage bases",
+        "Health, 401(k) match, workers compensation, payroll overhead and PTO",
+        "Break-even contractor hourly rate and multiplier",
+        "Self-employment tax and the contractor rate needed to match take-home pay"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "W-2 vs 1099 true cost calculator", "item": "https://loodatools.com/w2-vs-1099-cost/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a normal break-even contractor multiplier?",
+          "acceptedAnswer": { "@type": "Answer", "text": "With typical US benefits — health insurance near 10% of salary, a 4% 401(k) match, workers compensation and a few percent of payroll overhead — the break-even lands between 1.20x and 1.35x of the employee's hourly wage. Add a richer health plan, a bigger match or a high workers-compensation class and it climbs toward 1.45x. A contractor charging 30% more per hour than an employee earns is usually cost-neutral, not expensive." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is FUTA not simply 0.6%?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The gross FUTA rate is 6.0% on the first $7,000, and the 5.4% credit is available only to the extent you actually paid state unemployment contributions. A new employer in California at 3.4% pays $238 of state tax on those wages and therefore keeps a credit of $238, not $378, so the federal unemployment tax is $182 rather than $42. Payroll software often assumes the full credit because most established employers do pay more than 5.4%, which is why new employers are surprised." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn't paid time off added on top of salary?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A salary already pays for the PTO days, so adding them again would double count. What PTO really does is shrink the hours you get for that money: 2,080 paid hours minus 20 days of PTO is 1,920 productive hours, which raises the effective cost per productive hour. This calculator shows that number and the cash value of the PTO instead." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this include the contractor's own taxes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The main comparison is employer cost, so the contractor side is what you pay them. The secondary panel prices the other half: a self-employed person pays 15.3% of 92.35% of net earnings in self-employment tax, which is about 14.13% of the fee, funds their own health insurance, retirement and time off, and files quarterly estimates. That is why a contractor rate 25% to 40% above the employee wage is often not more money in their pocket." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does hiring a 1099 contractor really save money?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On payroll taxes alone the saving is smaller than most people expect: employer FICA stops at 7.65% of wages, FUTA is a few hundred dollars and state unemployment is capped by a low wage base. The real differences are benefits, PTO coverage, unemployment-insurance exposure, equipment and the flexibility to stop the spend. At 55 dollars an hour against an 80,000 dollar salary with a 10% health plan and 20 days of PTO, the contractor is usually the more expensive option." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use my experience-rated unemployment rate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have one. The rates here are the published new-employer rates, which apply for the first two to three years in most states. After that your rate depends on claims history: a clean record in California can drop toward 1.5%, a claims-heavy one can reach 6.2% or more. Replace the rate through the custom option to match your own notice." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator decide whether someone is a contractor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and it should not. Worker classification is a legal question about control and the nature of the work under the IRS common-law test and the Fair Labor Standards Act, and the cost comparison is irrelevant to it: you cannot choose 1099 treatment because it is cheaper. Check the relationship first with our DOL worker classification checker and a professional before you sign anything." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="https://loodatools.com/" aria-label="LoodaTools home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M9 22V10m0 6h14m0-6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      <span>Looda<b>Tools</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#example">Example</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">◐ Theme</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">US hiring cost · W-2 employee vs 1099 contractor · 2026 and 2027</p>
+  <h1>What the hire <em>really</em> costs, both ways.</h1>
+  <p class="lede">
+    A salary is the smallest part of what an employee costs, and a contractor rate is the largest part of what a
+    contractor costs. This page puts the two side by side with the figures that actually differ: employer FICA up
+    to the Social Security wage base, FUTA with the credit your state rate really buys, state unemployment on its
+    own wage base, health insurance, the 401(k) match, workers compensation, payroll overhead and the hours that
+    paid time off removes. Then it gives you the break-even contractor rate.
+  </p>
+  <div class="badges">
+    <span class="badge">No login</span>
+    <span class="badge">Runs in your browser</span>
+    <span class="badge">2026 / 2027 wage bases</span>
+    <span class="badge">FUTA credit modelled</span>
+  </div>
+</section>
+
+<section class="layout wrap" id="calculator">
+  <form class="panel" id="inputs" autocomplete="off" novalidate>
+    <h2>Your numbers</h2>
+    <p class="hint">Everything runs locally. Nothing you type leaves the page.</p>
+
+    <div class="row2">
+      <div class="field">
+        <span class="label" id="yearLabel">Tax year</span>
+        <div class="seg" role="radiogroup" aria-labelledby="yearLabel">
+          <label><input type="radio" name="year" value="2026"><span>2026</span></label>
+          <label><input type="radio" name="year" value="2027" checked><span>2027</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="state">State</label>
+        <select id="state">
+          <option value="CA" selected>California</option>
+          <option value="TX">Texas</option>
+          <option value="NY">New York</option>
+          <option value="FL">Florida</option>
+          <option value="WA">Washington</option>
+          <option value="MA">Massachusetts</option>
+          <option value="NJ">New Jersey</option>
+          <option value="CUSTOM">Custom rate…</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="sutaHint"></p>
+    <div class="row2" id="customSutaRow" hidden>
+      <div class="field">
+        <label for="customSutaRate">SUTA rate (%)</label>
+        <input id="customSutaRate" type="number" min="0" max="15" step="0.01" value="2.7" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="customSutaBase">Taxable wage base ($)</label>
+        <input id="customSutaBase" type="number" min="0" step="500" value="7000" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="basisLabel">Employee pay basis</span>
+      <div class="seg" role="radiogroup" aria-labelledby="basisLabel">
+        <label><input type="radio" name="mode" value="annual" checked><span>Annual salary</span></label>
+        <label><input type="radio" name="mode" value="hourly"><span>Hourly rate</span></label>
+      </div>
+    </div>
+
+    <div class="field" id="salaryField">
+      <label for="salary">Base annual salary ($)</label>
+      <input id="salary" type="number" min="0" step="1000" value="80000" inputmode="numeric">
+      <input id="salaryRange" type="range" min="30000" max="250000" step="1000" value="80000" aria-label="Salary slider">
+    </div>
+
+    <div class="row2" id="hourlyFields" hidden>
+      <div class="field">
+        <label for="empHourly">Employee hourly rate ($)</label>
+        <input id="empHourly" type="number" min="0" step="0.5" value="38.46" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="empHours">Paid hours a year</label>
+        <input id="empHours" type="number" min="0" step="10" value="2080" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="contractorRate">Contractor hourly rate ($)</label>
+        <input id="contractorRate" type="number" min="0" step="1" value="55" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="contractorHours">Contractor hours a year</label>
+        <input id="contractorHours" type="number" min="0" step="10" value="2000" inputmode="numeric">
+      </div>
+    </div>
+
+    <details class="fold" id="more">
+      <summary>Benefits, overhead and the agency fee</summary>
+      <div class="row2">
+        <div class="field">
+          <label for="healthPct">Health insurance (% of salary)</label>
+          <input id="healthPct" type="number" min="0" max="60" step="0.5" value="10" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="match401k">401(k) match (% of salary)</label>
+          <input id="match401k" type="number" min="0" max="25" step="0.5" value="4" inputmode="decimal">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ptoDays">PTO + holidays (days a year)</label>
+          <input id="ptoDays" type="number" min="0" max="80" step="1" value="20" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="workersComp">Workers' compensation (% of salary)</label>
+          <input id="workersComp" type="number" min="0" max="30" step="0.1" value="1" inputmode="decimal">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="adminPct">Payroll and admin overhead (%)</label>
+          <input id="adminPct" type="number" min="0" max="30" step="0.5" value="2" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="otherPct">Other employer taxes (%)</label>
+          <input id="otherPct" type="number" min="0" max="30" step="0.1" value="0" inputmode="decimal">
+          <p class="hint">PFML, disability or training levies. Fill in if your state has one.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="contractorAdminPct">Agency or admin fee on the contractor (%)</label>
+        <input id="contractorAdminPct" type="number" min="0" max="60" step="0.5" value="0" inputmode="decimal">
+      </div>
+      <p class="hint">The benefit figures are illustrative US small-business averages. Replace them with your own quotes.</p>
+    </details>
+
+    <p class="privacy">No account, no upload. The share link carries these numbers in the URL, so only send it to people you are comfortable seeing them.</p>
+  </form>
+
+  <div class="results">
+    <div class="panel">
+      <div class="verdict-head">
+        <p class="label">Cheaper option this year</p>
+        <p class="big" id="verdictBig">—</p>
+        <p class="verdict-sub" id="verdictSub">—</p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>W-2 true cost</dt><dd id="kW2">—</dd><span class="sub" id="kW2Sub"></span></div>
+        <div class="stat"><dt>1099 spend</dt><dd id="k1099">—</dd><span class="sub" id="k1099Sub"></span></div>
+        <div class="stat"><dt>Break-even rate</dt><dd id="kBe">—</dd><span class="sub">per contractor hour</span></div>
+        <div class="stat"><dt>Multiplier</dt><dd id="kMult">—</dd><span class="sub">vs the employee wage</span></div>
+      </dl>
+      <div class="alerts" id="alerts" role="status" aria-live="polite"></div>
+
+      <div class="chart-box" id="chartBox">
+        <svg id="chart" role="img" aria-label="Annual cost of the W-2 employee against the 1099 contractor"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>W-2 true cost</span>
+        <span><i style="background:var(--accent2)"></i>1099 spend</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="pngBtn" type="button">⬇ Save result card (PNG)</button>
+        <button class="btn" id="shareBtn" type="button">🔗 Copy share link</button>
+        <button class="btn" id="copyBtn" type="button">📋 Copy summary</button>
+        <button class="btn" id="resetBtn" type="button">Reset defaults</button>
+      </div>
+    </div>
+
+    <div class="sub-panel">
+      <h2 class="panel-title">Side by side</h2>
+      <div class="table-wrap">
+        <table aria-label="Cost comparison">
+          <thead><tr><th scope="col">Cost item</th><th scope="col">W-2 employee</th><th scope="col">1099 contractor</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ptoNote"></p>
+    </div>
+
+    <div class="sub-panel">
+      <h2 class="panel-title">The other half of the 1099 decision</h2>
+      <div class="table-wrap">
+        <table aria-label="Contractor side costs">
+          <tbody id="contractorBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="contractorNote"></p>
+    </div>
+
+    <div class="sub-panel" id="stateCard">
+      <h2 class="panel-title" id="stateTitle">Unemployment insurance</h2>
+      <p class="hint" id="stateNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="method">
+  <h2>How the numbers are produced</h2>
+  <p>
+    Two ideas make this different from the usual "add 30% for benefits" rule. The first is that each payroll tax has
+    its own wage base, so a $250,000 employee costs almost the same in unemployment tax as a $40,000 one. The
+    second is that the FUTA credit depends on what you actually pay your state, which is why a new employer pays
+    more federal unemployment tax than the 0.6% figure everyone quotes.
+  </p>
+
+  <h3>1 · Employer payroll taxes</h3>
+  <div class="formula">Social Security = 6.2% × min(salary, wage base)        wage base $184,500 (2026) / $192,300 (2027)
+Medicare        = 1.45% × salary  (no cap, and no 0.9% on the employer side)
+SUTA            = state rate × min(salary, state wage base)
+FUTA            = 6.0% × min(salary, $7,000) − min(SUTA paid on those wages, 5.4% × $7,000)</div>
+  <p>
+    The FUTA line is the one most calculators get wrong. The 5.4% credit is limited to the state contributions you
+    actually paid, so a California new employer at 3.4% keeps a $238 credit and pays $182 of federal unemployment
+    tax, not $42. Raise the state rate to 5.4% through the custom option and the federal figure drops to $42.</p>
+
+  <h3>2 · Benefits and overhead</h3>
+  <div class="formula">health, 401(k) match, workers' comp, payroll overhead, other levies
+        = salary × the percentage you enter
+PTO value          = hourly wage × PTO days × 8   (inside the salary, not on top of it)
+productive hours   = paid hours − PTO days × 8</div>
+
+  <h3>3 · The comparison</h3>
+  <div class="formula">W-2 true cost       = salary + employer taxes + benefits + overhead
+1099 spend          = rate × hours × (1 + agency fee)
+break-even rate     = W-2 true cost ÷ contractor hours
+multiplier          = break-even rate ÷ the employee's hourly wage</div>
+
+  <h3>4 · What the contractor has to fund</h3>
+  <div class="formula">self-employment tax = 15.3% × 92.35% of net earnings  ≈ 14.13% of the fee
+                      (12.4% Social Security up to the wage base, 2.9% Medicare after)
+take-home equivalent rate = employee hourly wage ÷ (1 − 0.1413)</div>
+  <p>
+    That is the number to use when a contractor asks why 30% more per hour is not 30% more money: they pay the
+    employer half of Social Security and Medicare themselves, buy their own insurance, fund their own time off and
+    file quarterly estimates.
+  </p>
+  <p class="src">
+    Sources: IRC §3111 and §3101 (FICA), §3301–§3302 and Form 940 Schedule A (FUTA and its credit), §1401–§1402
+    (self-employment tax), SSA cost-of-living notice 91 FR 67380 (2026 and 2027 wage bases), IRS Pub. 15
+    (Circular E), the state workforce agencies' 2026 rate pages and the DOL Significant Provisions of State
+    Unemployment Insurance Laws (July 2026).
+  </p>
+</section>
+
+<section class="section wrap" id="example">
+  <h2>A worked example</h2>
+  <p>
+    California, 2027, an $80,000 salary and a contractor at $55 an hour for 2,000 hours. Employer Social Security
+    is $4,960 and Medicare $1,160. State unemployment is $238 on the $7,000 base plus $7 of training tax, and the
+    federal unemployment tax is $182 because the 5.4% credit is limited to the $238 the state actually received.
+    Health at 10% adds $8,000, the 4% match $3,200, workers' compensation $800 and payroll overhead $1,600.
+    <strong>The W-2 employee costs $100,147.</strong>
+  </p>
+  <p>
+    The contractor costs <strong>$110,000</strong> — $9,853 more. The break-even is $50.07 an hour, a 1.30x
+    multiplier on the $38.46 the employee earns per paid hour. And $55 an hour only looks generous from the
+    contractor's side until the self-employment tax lands: on $110,000 of fees that is $15,543 they pay
+    before income tax, which is why the same take-home needs about $44.79 an hour plus their own benefits.
+  </p>
+</section>
+
+<section class="section wrap faq" id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is a normal break-even contractor multiplier?</summary>
+    <p>With typical US benefits — health insurance near 10% of salary, a 4% 401(k) match, workers compensation and a few percent of payroll overhead — the break-even lands between 1.20x and 1.35x of the employee's hourly wage. Add a richer health plan, a bigger match or a high workers-compensation class and it climbs toward 1.45x. A contractor charging 30% more per hour than an employee earns is usually cost-neutral, not expensive.</p></details>
+  <details><summary>Why is FUTA not simply 0.6%?</summary>
+    <p>The gross FUTA rate is 6.0% on the first $7,000, and the 5.4% credit is available only to the extent you actually paid state unemployment contributions. A new employer in California at 3.4% pays $238 of state tax on those wages and therefore keeps a credit of $238, not $378, so the federal unemployment tax is $182 rather than $42. Payroll software often assumes the full credit because most established employers do pay more than 5.4%, which is why new employers are surprised.</p></details>
+  <details><summary>Why isn't paid time off added on top of salary?</summary>
+    <p>A salary already pays for the PTO days, so adding them again would double count. What PTO really does is shrink the hours you get for that money: 2,080 paid hours minus 20 days of PTO is 1,920 productive hours, which raises the effective cost per productive hour. This calculator shows that number and the cash value of the PTO instead.</p></details>
+  <details><summary>Does this include the contractor's own taxes?</summary>
+    <p>The main comparison is employer cost, so the contractor side is what you pay them. The secondary panel prices the other half: a self-employed person pays 15.3% of 92.35% of net earnings in self-employment tax, which is about 14.13% of the fee, funds their own health insurance, retirement and time off, and files quarterly estimates. That is why a contractor rate 25% to 40% above the employee wage is often not more money in their pocket.</p></details>
+  <details><summary>Does hiring a 1099 contractor really save money?</summary>
+    <p>On payroll taxes alone the saving is smaller than most people expect: employer FICA stops at 7.65% of wages, FUTA is a few hundred dollars and state unemployment is capped by a low wage base. The real differences are benefits, PTO coverage, unemployment-insurance exposure, equipment and the flexibility to stop the spend. At 55 dollars an hour against an 80,000 dollar salary with a 10% health plan and 20 days of PTO, the contractor is usually the more expensive option.</p></details>
+  <details><summary>Should I use my experience-rated unemployment rate?</summary>
+    <p>Yes, if you have one. The rates here are the published new-employer rates, which apply for the first two to three years in most states. After that your rate depends on claims history: a clean record in California can drop toward 1.5%, a claims-heavy one can reach 6.2% or more. Replace the rate through the custom option to match your own notice.</p></details>
+  <details><summary>Does this calculator decide whether someone is a contractor?</summary>
+    <p>No, and it should not. Worker classification is a legal question about control and the nature of the work under the IRS common-law test and the Fair Labor Standards Act, and the cost comparison is irrelevant to it: you cannot choose 1099 treatment because it is cheaper. Check the relationship first with our <a href="https://loodatools.com/dol-worker-classification/">DOL worker classification checker</a> and a professional before you sign anything.</p></details>
+</section>
+
+<section class="section wrap">
+  <h2>Other free calculators on LoodaTools</h2>
+  <div class="cards-related">
+    <a class="rel" href="https://loodatools.com/dol-worker-classification/"><b>DOL worker classification checker</b><span>The question that comes before the cost: is this person even allowed to be a 1099?</span></a>
+    <a class="rel" href="https://loodatools.com/invoice-tax-reserve/"><b>Invoice generator + quarterly tax reserve</b><span>What the contractor on the other side of this table needs to send and set aside.</span></a>
+    <a class="rel" href="https://loodatools.com/tax-harvest/"><b>Tax-loss harvesting calculator</b><span>For the owner's own portfolio, not the hire — but the same 3.8% surtax logic.</span></a>
+    <a class="rel" href="https://loodatools.com/rsu-withholding-gap/"><b>RSU withholding gap &amp; safe harbor</b><span>If the offer includes equity, this is what the equity will really cost in tax.</span></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <!-- kmong-cta:start -->
+  <aside class="kmc" aria-label="Kmong spreadsheet service">
+    <div class="kmc-in">
+      <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+      <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+      <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+    </div>
+    <div class="kmc-act">
+      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+      <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">All services</a>
+    </div>
+  </aside>
+  <style>
+  .kmc{max-width:var(--maxw);margin:30px auto 6px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left}
+  .kmc-in{flex:1 1 300px;min-width:0}
+  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--accent2);background:var(--surface2);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .kmc-btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap}
+  .kmc-lnk{font-size:12.5px;color:var(--muted)}
+  </style>
+  <!-- kmong-cta:end -->
+</section>
+
+<footer class="wrap">
+  <p>
+    <strong>Disclaimer.</strong> Educational estimate, not tax, legal, HR or accounting advice. It models employer
+    FICA, FUTA with the credit limited to the state contributions paid, the published new-employer state
+    unemployment rate and wage base, and the benefit percentages you enter. It does not model experience rating,
+    credit-reduction states, local payroll taxes, the federal work-opportunity credit, retirement plan testing,
+    health-plan renewal timing or the contractor's own pricing. Your payroll provider's notice, the state rate
+    notice and Form 940 are the authority on what you owe. Worker classification is a legal determination.
+  </p>
+  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
+
+<script src="engine.js?v=20261216c"></script>
+<script src="app.js?v=20261216c"></script>
+</body>
+</html>

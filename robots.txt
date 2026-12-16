@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loodatools.com/w2-vs-1099-cost/sitemap.xml
