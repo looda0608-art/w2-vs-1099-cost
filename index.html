@@ -137,7 +137,7 @@
           "name": "Why is the 1099 gross-up more than the 7.65% employer FICA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health cover, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year."
+            "text": "Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health coverage, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year."
           }
         },
         {
@@ -188,7 +188,7 @@
   <p class="lede">
     <strong>Short answer:</strong> to keep the same take-home as a W-2 salary, a 1099 contractor usually has to bill
     about 25–30% more than that salary — not the 7.65% of employer FICA the usual rule of thumb adds — because
-    self-employment tax, health cover, the 401(k) match and unbilled hours all come out of the fee. This page
+    self-employment tax, health coverage, lost 401(k) match, and unbilled hours all come out of your rate. This page
     prices both directions: what a hire really costs, and the 1099 revenue that matches a given salary or a given
     take-home.
   </p>
@@ -544,10 +544,18 @@ revenue    = the value where 1099 net equals W-2 net (bisection on the tax curve
 SE tax     = 15.3% × 92.35% of net earnings, Social Security part capped at the wage base
 QBI        = 20% × the lesser of QBI and taxable income before it, phased out for an SSTB</div>
   <p>
-    The W-2 side funds health cover and the 401(k) match from the employer's pocket; the 1099 side pays for the
+    The W-2 side funds health coverage and the 401(k) match from the employer's pocket; the 1099 side pays for the
     same two things out of the fee, which is why the gross-up is far larger than the 7.65% employer FICA the
     internet usually quotes. Each extra $100 of take-home costs more than $100 of revenue at the margin, because
     the fee is taxed twice: once by self-employment tax and again by income tax.
+  </p>
+  <p>
+    The contractor side is also a cash-flow problem, not just a rate problem: nobody withholds on a 1099 invoice,
+    so the quarterly reserve and the timing of a deduction move the break-even number too. Our
+    <a href="https://loodatools.com/invoice-tax-reserve/">invoice generator + quarterly tax reserve</a> handles
+    the set-aside side of that fee, and
+    <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI × 100% bonus depreciation</a> shows what a
+    December-versus-January purchase does to the 20% QBI deduction this page models.
   </p>
   <p class="src">
     Sources: IRC §3111 and §3101 (FICA), §3301–§3302 and Form 940 Schedule A (FUTA and its credit), §1401–§1402
@@ -576,7 +584,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
         <tr><td>FUTA</td><td>0.6% assumed</td><td>6.0% less the credit your state rate actually buys — $182, not $42, for a new California employer</td></tr>
         <tr><td>Benefits</td><td>"Add 30% for benefits"</td><td>Health, 401(k) match, workers' compensation and payroll overhead as separate lines you control</td></tr>
         <tr><td>Paid time off</td><td>Added again on top of salary</td><td>Treated as inside the salary; shown as productive hours and the cost per productive hour</td></tr>
-        <tr><td>Contractor side</td><td>The fee, full stop</td><td>Self-employment tax on 92.35% of net earnings, the half-SE deduction, QBI and the contractor's own health cover and retirement</td></tr>
+        <tr><td>Contractor side</td><td>The fee, full stop</td><td>Self-employment tax on 92.35% of net earnings, the half-SE deduction, QBI and the contractor's own health coverage and retirement</td></tr>
         <tr class="hot"><td>Direction of the answer</td><td>Salary → total cost</td><td>Salary or target take-home → the 1099 revenue, hourly, daily and monthly rate that matches it</td></tr>
         <tr><td>Sources shown</td><td>Rarely</td><td>Every constant cites the statute, form or SSA/IRS notice, with links</td></tr>
       </tbody>
@@ -627,7 +635,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
   <details><summary>What 1099 rate matches a $80,000 salary?</summary>
     <p>With a 10% health plan, a 4% 401(k) match, a 5% employee deferral, 5% business expenses and 1,800 billable hours, a single filer in a 5% state needs about $101,300 of 1099 revenue — roughly $56.30 an hour — to end up with the same $58,470 of take-home cash the $80,000 salary leaves. That is a 26.7% gross-up. The reverse mode solves this for any salary or any target take-home.</p></details>
   <details><summary>Why is the 1099 gross-up more than the 7.65% employer FICA?</summary>
-    <p>Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health cover, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year.</p></details>
+    <p>Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health coverage, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year.</p></details>
   <details><summary>Does this calculator decide whether someone is a contractor?</summary>
     <p>No, and it should not. Worker classification is a legal question about control and the nature of the work under the IRS common-law test and the Fair Labor Standards Act, and the cost comparison is irrelevant to it: you cannot choose 1099 treatment because it is cheaper. Check the relationship first with our <a href="https://loodatools.com/dol-worker-classification/">DOL worker classification checker</a> and a professional before you sign anything.</p></details>
 </section>
@@ -639,6 +647,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
     <a class="rel" href="https://loodatools.com/invoice-tax-reserve/"><b>Invoice generator + quarterly tax reserve</b><span>What the contractor on the other side of this table needs to send and set aside.</span></a>
     <a class="rel" href="https://loodatools.com/tax-harvest/"><b>Tax-loss harvesting calculator</b><span>For the owner's own portfolio, not the hire — but the same 3.8% surtax logic.</span></a>
     <a class="rel" href="https://loodatools.com/rsu-withholding-gap/"><b>RSU withholding gap &amp; safe harbor</b><span>If the offer includes equity, this is what the equity will really cost in tax.</span></a>
+    <a class="rel" href="https://loodatools.com/qbi-bonus-depreciation/"><b>QBI × 100% bonus depreciation</b><span>The 20% QBI deduction this page uses also depends on which month the spending lands in.</span></a>
   </div>
 </section>
 
