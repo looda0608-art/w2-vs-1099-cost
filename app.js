@@ -238,6 +238,89 @@
     toast("Result card saved (1080×1350 PNG)");
   }
 
+  /* ----------------------------------------------------------- reverse mode */
+  function readRev() {
+    return {
+      year: +radioValue("year") || 2027,
+      status: $("revStatus").value,
+      targetMode: radioValue("revTarget") || "salary",
+      target: n("revTarget"),
+      stateRate: n("revStateRate"), deferPct: n("revDefer"), match401k: n("revMatch"),
+      healthPct: n("revHealth"), expensePct: n("revExpense"), billableHours: n("revHours"),
+      qbiOn: $("revQbi").checked, sstb: $("revSstb").checked, rate: n("revRate")
+    };
+  }
+
+  function renderReverse() {
+    if (!$("revBig")) return;
+    var inp = readRev();
+    var r = E.reverse(inp);
+    var w = r.w2, c = r.c1099;
+
+    $("revTargetHint").textContent = inp.targetMode === "takehome"
+      ? "Cash in the bank after tax, retirement and health."
+      : "Gross W-2 salary before tax.";
+
+    $("revBig").textContent = money(c.revenue);
+    $("revSub").textContent = "a year, which is " + money2(c.hourly) + " an hour across " +
+      inp.billableHours.toLocaleString() + " billable hours — " + pct(r.grossUp, 1) +
+      " more than the " + money(w.gross) + " W-2 salary, to end up with the same " + money(w.net) + " in hand.";
+
+    $("revHourly").textContent = money2(c.hourly);
+    $("revDaily").textContent = money(c.daily);
+    $("revMonthly").textContent = money(c.monthly);
+    $("revUp").textContent = pct(r.grossUp, 1);
+
+    var notes = [];
+    notes.push({ kind: "info", text: "The add-7.65% shortcut says " + money(r.naiveRevenue) + ". It leaves " +
+      money(c.revenue - r.naiveRevenue) + " a year on the table, because it prices employer FICA and nothing else: no self-employment tax, no health cover, no match, no unbilled hours." });
+    if (r.extraPer100 > 0) {
+      notes.push({ kind: "info", text: "Beyond this point every extra $100 of take-home needs about " +
+        money(r.extraPer100) + " of extra revenue, because the fee is taxed by self-employment tax and again by income tax." });
+    }
+    if (r.aboveQbiThreshold) {
+      notes.push({ kind: "warn", text: "AGI of " + money(c.agi) + " is above the " + money(r.qbiThreshold) +
+        " QBI threshold. " + (inp.sstb
+          ? "As a specified service business the deduction is phasing out over the next " + money(r.qbiRange) + ", so it falls to " + money(c.qbiDeduction) + " here."
+          : "The W-2 wage limitation applies above the threshold and this estimate assumes it does not bind.") });
+    }
+    if (inp.rate > 0) {
+      notes.push({ kind: "info", text: "At " + money2(inp.rate) + "/hr you would have to bill " +
+        Math.round(r.hoursAtRate).toLocaleString() + " hours a year to reach that revenue — " +
+        (r.hoursAtRate > inp.billableHours
+          ? Math.round(r.hoursAtRate - inp.billableHours).toLocaleString() + " more than the billable hours you entered."
+          : Math.round(inp.billableHours - r.hoursAtRate).toLocaleString() + " fewer than the billable hours you entered.") });
+    }
+    var box = $("revNotes");
+    box.innerHTML = "";
+    notes.forEach(function (x) {
+      var d = document.createElement("div");
+      d.className = "alert " + x.kind;
+      d.innerHTML = '<span class="ico" aria-hidden="true">' + (x.kind === "warn" ? "!" : "i") + "</span><span>" + x.text + "</span>";
+      box.appendChild(d);
+    });
+
+    var rows = [
+      ["Gross salary / 1099 revenue", w.gross, c.revenue],
+      ["Business expenses", 0, c.expenses],
+      ["Employee FICA / self-employment tax", w.fica, c.seTax],
+      ["Federal income tax", w.fed, c.fed],
+      ["State income tax", w.state, c.state],
+      ["Health coverage", 0, c.health],
+      ["Retirement (deferral + match)", w.retire, c.retire]
+    ];
+    $("revBody").innerHTML = rows.map(function (row) {
+      return "<tr><td>" + row[0] + '</td><td class="num">' + (row[1] ? money(row[1]) : "—") +
+        '</td><td class="num">' + (row[2] ? money(row[2]) : "—") + "</td></tr>";
+    }).join("") +
+      '<tr class="total"><td>Take-home cash</td><td class="num">' + money(w.net) +
+      '</td><td class="num">' + money(c.net) + "</td></tr>";
+
+    $("revFoot").textContent = "Both columns end at the same take-home cash, with the same " + money(w.retire) +
+      " of retirement money set aside and the same " + money(c.health) + " of health coverage paid for. The W-2 line for health is " +
+      "zero to the employee because the employer pays it, which is exactly what the 1099 side has to replace.";
+  }
+
   /* ------------------------------------------------------------- url + copy */
   var URL_FIELDS = ["salary", "empHourly", "empHours", "contractorRate", "contractorHours", "healthPct",
     "match401k", "ptoDays", "workersComp", "adminPct", "otherPct", "contractorAdminPct",
@@ -298,7 +381,7 @@
   document.querySelectorAll('input[name="year"],input[name="mode"]').forEach(function (el) {
     el.addEventListener("change", function () {
       if (this.name === "mode") setMode(this.value);
-      else render();
+      else { render(); renderReverse(); }
     });
   });
   $("salary").addEventListener("input", function () { $("salaryRange").value = this.value; });
@@ -335,6 +418,13 @@
     resizeTimer = setTimeout(function () { if (last) drawChart(last); }, 160);
   });
 
+  $("revForm").addEventListener("input", renderReverse);
+  $("revForm").addEventListener("change", renderReverse);
+
   loadUrl();
   render();
+  $("revHealth").value = $("healthPct").value;
+  $("revMatch").value = $("match401k").value;
+  $("revTarget").value = $("salary").value;
+  renderReverse();
 })();

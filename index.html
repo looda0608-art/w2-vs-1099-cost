@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W-2 vs 1099 True Cost Calculator 2026: Break-Even Rate</title>
-<meta name="description" content="1099 contractor vs W-2 employee true cost calculator: break-even rate for 2026. What a hire really costs — employer FICA, FUTA, state unemployment, benefits and PTO for a W-2 employee against a 1099 contractor, with the break-even hourly rate.">
+<meta name="description" content="W-2 vs 1099 true cost calculator for 2026-2027: employer FICA, FUTA, state unemployment, benefits and PTO against a contractor rate. Reverse mode answers what 1099 revenue matches a W-2 salary or take-home.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/w2-vs-1099-cost/">
 <meta name="theme-color" content="#f5f7fb">
@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="The full employer cost of a W-2 hire against a 1099 contractor, and the break-even rate.">
 <meta name="twitter:image" content="https://loodatools.com/w2-vs-1099-cost/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,7 +51,9 @@
         "State unemployment for CA, TX, NY, FL, WA, MA and NJ on 2026 and 2027 wage bases",
         "Health, 401(k) match, workers compensation, payroll overhead and PTO",
         "Break-even contractor hourly rate and multiplier",
-        "Self-employment tax and the contractor rate needed to match take-home pay"
+        "Self-employment tax and the contractor rate needed to match take-home pay",
+        "Reverse mode: target W-2 salary or take-home cash → required 1099 revenue, hourly, daily and monthly rate",
+        "Self-employment tax on 92.35% of net earnings, the half-SE deduction and the 20% QBI deduction with its specified service business phase-out"
       ]
     },
     {
@@ -124,7 +126,23 @@
         },
         {
           "@type": "Question",
-          "name": "Does this calculator decide whether someone is a contractor?",
+          "name": "What 1099 rate matches a $80,000 salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a 10% health plan, a 4% 401(k) match, a 5% employee deferral, 5% business expenses and 1,800 billable hours, a single filer in a 5% state needs about $101,300 of 1099 revenue — roughly $56.30 an hour — to end up with the same $58,470 of take-home cash the $80,000 salary leaves. That is a 26.7% gross-up. The reverse mode solves this for any salary or any target take-home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the 1099 gross-up more than the 7.65% employer FICA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health cover, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator decide whether someone is a contractor?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No, and it should not. Worker classification is a legal question about control and the nature of the work under the IRS common-law test and the Fair Labor Standards Act, and the cost comparison is irrelevant to it: you cannot choose 1099 treatment because it is cheaper. Check the relationship first with our DOL worker classification checker and a professional before you sign anything."
@@ -167,6 +185,13 @@
 <section class="hero wrap">
   <p class="eyebrow">US hiring cost · W-2 employee vs 1099 contractor · 2026 and 2027</p>
   <h1>What the hire <em>really</em> costs, both ways.</h1>
+  <p class="lede">
+    <strong>Short answer:</strong> to keep the same take-home as a W-2 salary, a 1099 contractor usually has to bill
+    about 25–30% more than that salary — not the 7.65% of employer FICA the usual rule of thumb adds — because
+    self-employment tax, health cover, the 401(k) match and unbilled hours all come out of the fee. This page
+    prices both directions: what a hire really costs, and the 1099 revenue that matches a given salary or a given
+    take-home.
+  </p>
   <p class="lede">
     A salary is the smallest part of what an employee costs, and a contractor rate is the largest part of what a
     contractor costs. This page puts the two side by side with the figures that actually differ: employer FICA up
@@ -359,6 +384,118 @@
   </div>
 </section>
 
+<section class="section wrap" id="target">
+  <h2>Reverse mode: the 1099 revenue that matches a W-2 take-home</h2>
+  <p>
+    Most pages answer "W-2 or 1099?" the wrong way round. The useful question is the other one: you know the
+    salary and the benefits you want to keep, so what do you have to bill to end up with the same money in your
+    pocket? This works both directions — start from a W-2 salary, or start from the take-home cash you need — and
+    prices both sides to the same standard: the same take-home cash, the same retirement contribution and the
+    same health coverage paid for.
+  </p>
+
+  <div class="rev">
+    <form class="panel" id="revForm" autocomplete="off" novalidate>
+      <h2>Your target</h2>
+      <p class="hint">Uses the tax year selected above. Everything runs in this page.</p>
+
+      <div class="field">
+        <span class="label" id="revModeLabel">Start from</span>
+        <div class="seg" role="radiogroup" aria-labelledby="revModeLabel">
+          <label><input type="radio" name="revTarget" value="salary" checked><span>W-2 salary</span></label>
+          <label><input type="radio" name="revTarget" value="takehome"><span>Take-home cash</span></label>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="revTarget">Target amount ($ a year)</label>
+          <input id="revTarget" type="number" min="0" step="1000" value="80000" inputmode="numeric">
+          <p class="hint" id="revTargetHint">Gross W-2 salary.</p>
+        </div>
+        <div class="field">
+          <label for="revStatus">Filing status</label>
+          <select id="revStatus">
+            <option value="single" selected>Single</option>
+            <option value="mfj">Married filing jointly</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="revHealth">Health coverage (% of salary)</label>
+          <input id="revHealth" type="number" min="0" max="60" step="0.5" value="10" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="revMatch">Employer 401(k) match (%)</label>
+          <input id="revMatch" type="number" min="0" max="25" step="0.5" value="4" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="revDefer">Your 401(k) deferral (% of pay)</label>
+          <input id="revDefer" type="number" min="0" max="25" step="0.5" value="5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="revStateRate">State income tax rate (%)</label>
+          <input id="revStateRate" type="number" min="0" max="20" step="0.1" value="5" inputmode="decimal">
+          <p class="hint">A flat estimate; 0 in Texas, Florida, Washington.</p>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="revExpense">Business expenses (% of revenue)</label>
+          <input id="revExpense" type="number" min="0" max="60" step="0.5" value="5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="revHours">Billable hours a year</label>
+          <input id="revHours" type="number" min="1" max="3000" step="50" value="1800" inputmode="numeric">
+          <p class="hint">Not 2,080: sales, admin and time off are unbilled.</p>
+        </div>
+      </div>
+
+      <label class="switch"><input id="revQbi" type="checkbox" checked><span>Apply the 20% QBI deduction (IRC §199A)</span></label>
+      <label class="switch"><input id="revSstb" type="checkbox" checked><span>Consulting, IT, law or health — a specified service business</span></label>
+      <p class="hint">An SSTB loses the QBI deduction over a $50,000 range ($100,000 joint) above the threshold.</p>
+
+      <div class="field" style="margin-top:12px">
+        <label for="revRate">Your 1099 rate, if you have one ($/hr)</label>
+        <input id="revRate" type="number" min="0" step="5" value="100" inputmode="decimal">
+        <p class="hint" id="revRateHint"></p>
+      </div>
+    </form>
+
+    <div class="rev-out">
+      <div class="panel">
+        <p class="verdict-head" style="margin-bottom:4px"><span class="label">1099 revenue you need</span></p>
+        <p class="big" id="revBig">—</p>
+        <p class="verdict-sub" id="revSub">—</p>
+        <dl class="stats">
+          <div class="stat"><dt>Hourly</dt><dd id="revHourly">—</dd><span class="sub">per billable hour</span></div>
+          <div class="stat"><dt>Day rate</dt><dd id="revDaily">—</dd><span class="sub">8 billable hours</span></div>
+          <div class="stat"><dt>Monthly</dt><dd id="revMonthly">—</dd><span class="sub">billed evenly</span></div>
+          <div class="stat"><dt>Gross-up</dt><dd id="revUp">—</dd><span class="sub">over the W-2 salary</span></div>
+        </dl>
+        <div class="alerts" id="revNotes" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h2 class="panel-title">The same take-home, both ways</h2>
+        <div class="table-wrap">
+          <table aria-label="W-2 and 1099 lines that end at the same take-home">
+            <thead><tr><th scope="col">Line</th><th scope="col">W-2 employee</th><th scope="col">1099 contractor</th></tr></thead>
+            <tbody id="revBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="revFoot"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section wrap" id="method">
   <h2>How the numbers are produced</h2>
   <p>
@@ -399,11 +536,60 @@ take-home equivalent rate = employee hourly wage ÷ (1 − 0.1413)</div>
     employer half of Social Security and Medicare themselves, buy their own insurance, fund their own time off and
     file quarterly estimates.
   </p>
+  <h3>5 · The reverse direction</h3>
+  <div class="formula">W-2 net    = salary − 401(k) deferral − employee FICA − federal − state
+1099 net   = revenue − business expenses − SE tax − federal − state
+             − health premium − retirement contribution
+revenue    = the value where 1099 net equals W-2 net (bisection on the tax curve)
+SE tax     = 15.3% × 92.35% of net earnings, Social Security part capped at the wage base
+QBI        = 20% × the lesser of QBI and taxable income before it, phased out for an SSTB</div>
+  <p>
+    The W-2 side funds health cover and the 401(k) match from the employer's pocket; the 1099 side pays for the
+    same two things out of the fee, which is why the gross-up is far larger than the 7.65% employer FICA the
+    internet usually quotes. Each extra $100 of take-home costs more than $100 of revenue at the margin, because
+    the fee is taxed twice: once by self-employment tax and again by income tax.
+  </p>
   <p class="src">
     Sources: IRC §3111 and §3101 (FICA), §3301–§3302 and Form 940 Schedule A (FUTA and its credit), §1401–§1402
-    (self-employment tax), SSA cost-of-living notice 91 FR 67380 (2026 and 2027 wage bases), IRS Pub. 15
+    (self-employment tax), §199A and §199A(d)(3) (QBI and the specified service business phase-out),
+    <a href="https://www.irs.gov/taxtopics/tc554">IRS Topic no. 554, Self-employment tax</a>,
+    <a href="https://www.irs.gov/businesses/small-businesses-self-employed/qualified-business-income-deduction">IRS QBI deduction page</a>,
+    <a href="https://www.law.cornell.edu/uscode/text/26/199A">26 U.S.C. §199A</a>,
+    SSA cost-of-living notice 91 FR 67380 (2026 and 2027 wage bases), IRS Pub. 15
     (Circular E), the state workforce agencies' 2026 rate pages and the DOL Significant Provisions of State
     Unemployment Insurance Laws (July 2026).
+  </p>
+</section>
+
+<section class="section wrap" id="compare">
+  <h2>LoodaTools vs the "add 7.65%" rule</h2>
+  <p>
+    The one-line answer on most of the internet is "add 7.65% for payroll tax and you are done". It is not wrong
+    about employer FICA; it is wrong about almost everything else, and it never runs the direction people
+    actually need — from a take-home figure back to a billable rate.
+  </p>
+  <div class="table-wrap">
+    <table aria-label="LoodaTools compared with simple add-7.65% calculators">
+      <thead><tr><th scope="col">Question</th><th scope="col">Simple "add 7.65%" calculators</th><th scope="col">LoodaTools</th></tr></thead>
+      <tbody>
+        <tr><td>Employer payroll taxes</td><td>7.65% of salary, flat</td><td>6.2% up to the Social Security wage base, 1.45% Medicare, FUTA and SUTA on their own wage bases</td></tr>
+        <tr><td>FUTA</td><td>0.6% assumed</td><td>6.0% less the credit your state rate actually buys — $182, not $42, for a new California employer</td></tr>
+        <tr><td>Benefits</td><td>"Add 30% for benefits"</td><td>Health, 401(k) match, workers' compensation and payroll overhead as separate lines you control</td></tr>
+        <tr><td>Paid time off</td><td>Added again on top of salary</td><td>Treated as inside the salary; shown as productive hours and the cost per productive hour</td></tr>
+        <tr><td>Contractor side</td><td>The fee, full stop</td><td>Self-employment tax on 92.35% of net earnings, the half-SE deduction, QBI and the contractor's own health cover and retirement</td></tr>
+        <tr class="hot"><td>Direction of the answer</td><td>Salary → total cost</td><td>Salary or target take-home → the 1099 revenue, hourly, daily and monthly rate that matches it</td></tr>
+        <tr><td>Sources shown</td><td>Rarely</td><td>Every constant cites the statute, form or SSA/IRS notice, with links</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">
+    Official sources behind the comparison:
+    <a href="https://www.irs.gov/taxtopics/tc554">IRS Topic no. 554 (self-employment tax)</a> ·
+    <a href="https://www.irs.gov/publications/p15">IRS Publication 15, Circular E</a> ·
+    <a href="https://www.irs.gov/forms-pubs/about-form-940">Form 940 and Schedule A (FUTA credit)</a> ·
+    <a href="https://www.irs.gov/forms-pubs/about-form-1040-es">Form 1040-ES</a> ·
+    <a href="https://www.law.cornell.edu/uscode/text/26/199A">26 U.S.C. §199A</a> ·
+    <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA contribution and benefit base</a>
   </p>
 </section>
 
@@ -438,6 +624,10 @@ take-home equivalent rate = employee hourly wage ÷ (1 − 0.1413)</div>
     <p>On payroll taxes alone the saving is smaller than most people expect: employer FICA stops at 7.65% of wages, FUTA is a few hundred dollars and state unemployment is capped by a low wage base. The real differences are benefits, PTO coverage, unemployment-insurance exposure, equipment and the flexibility to stop the spend. At 55 dollars an hour against an 80,000 dollar salary with a 10% health plan and 20 days of PTO, the contractor is usually the more expensive option.</p></details>
   <details><summary>Should I use my experience-rated unemployment rate?</summary>
     <p>Yes, if you have one. The rates here are the published new-employer rates, which apply for the first two to three years in most states. After that your rate depends on claims history: a clean record in California can drop toward 1.5%, a claims-heavy one can reach 6.2% or more. Replace the rate through the custom option to match your own notice.</p></details>
+  <details><summary>What 1099 rate matches a $80,000 salary?</summary>
+    <p>With a 10% health plan, a 4% 401(k) match, a 5% employee deferral, 5% business expenses and 1,800 billable hours, a single filer in a 5% state needs about $101,300 of 1099 revenue — roughly $56.30 an hour — to end up with the same $58,470 of take-home cash the $80,000 salary leaves. That is a 26.7% gross-up. The reverse mode solves this for any salary or any target take-home.</p></details>
+  <details><summary>Why is the 1099 gross-up more than the 7.65% employer FICA?</summary>
+    <p>Employer FICA is only the part the employer pays. A contractor also pays both halves of Social Security and Medicare as self-employment tax, buys their own health cover, funds their own retirement and time off, pays business expenses out of the fee, and is only paid for billable hours. The 7.65% shortcut prices one line of a much longer list, and at 1,800 billable hours it can understate the required revenue by $15,000 a year.</p></details>
   <details><summary>Does this calculator decide whether someone is a contractor?</summary>
     <p>No, and it should not. Worker classification is a legal question about control and the nature of the work under the IRS common-law test and the Fair Labor Standards Act, and the cost comparison is irrelevant to it: you cannot choose 1099 treatment because it is cheaper. Check the relationship first with our <a href="https://loodatools.com/dol-worker-classification/">DOL worker classification checker</a> and a professional before you sign anything.</p></details>
 </section>
@@ -538,8 +728,12 @@ take-home equivalent rate = employee hourly wage ÷ (1 − 0.1413)</div>
     FICA, FUTA with the credit limited to the state contributions paid, the published new-employer state
     unemployment rate and wage base, and the benefit percentages you enter. It does not model experience rating,
     credit-reduction states, local payroll taxes, the federal work-opportunity credit, retirement plan testing,
-    health-plan renewal timing or the contractor's own pricing. Your payroll provider's notice, the state rate
-    notice and Form 940 are the authority on what you owe. Worker classification is a legal determination.
+    health-plan renewal timing or the contractor's own pricing. Reverse mode adds a flat state income tax rate, a
+    standard or itemised deduction and the 20% QBI deduction with the specified service business phase-out; it
+    does not model state brackets, city tax, the additional Medicare tax thresholds by household, self-employment
+    health insurance limits, retirement contribution limits or quarterly estimate timing. Your payroll provider's
+    notice, the state rate notice and Form 940 are the authority on what you owe. Worker classification is a legal
+    determination.
   </p>
   <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
 </footer>
@@ -548,7 +742,7 @@ take-home equivalent rate = employee hourly wage ÷ (1 − 0.1413)</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
 
-<script src="engine.js?v=20261216c"></script>
-<script src="app.js?v=20261216c"></script>
+<script src="engine.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

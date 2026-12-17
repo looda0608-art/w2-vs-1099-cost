@@ -174,6 +174,182 @@
     };
   }
 
+  /* ============================================================== reverse mode
+   * "What 1099 revenue matches this W-2 salary, or this W-2 take-home?"
+   * Both sides are priced to the same standard: spendable cash after income tax
+   * and payroll / self-employment tax, with the same retirement contribution
+   * made and the same health coverage paid for, so the comparison is like for like.
+   *   W-2 : net = salary − 401(k) deferral − employee FICA − federal − state
+   *   1099: net = revenue − business expenses − SE tax − federal − state
+   *                − health premium − retirement contribution
+   * 2026 / 2027 brackets and standard deduction: Rev. Proc. 2025-32, Rev. Proc. 2026-35.
+   * QBI: 20% of the lesser of QBI and taxable income before the deduction, IRC §199A.
+   */
+  var TAX = {
+    2026: {
+      bracket: {
+        single: [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [640600, .37]],
+        mfj:    [[0, .10], [24800, .12], [100800, .22], [211400, .24], [403550, .32], [512450, .35], [768700, .37]]
+      },
+      std: { single: 16100, mfj: 32200 },
+      ssBase: 184500,
+      qbiThreshold: { single: 201775, mfj: 403550 }
+    },
+    2027: {
+      bracket: {
+        single: [[0, .10], [12800, .12], [52025, .22], [109125, .24], [208325, .32], [264550, .35], [661375, .37]],
+        mfj:    [[0, .10], [25600, .12], [104050, .22], [218250, .24], [416650, .32], [529100, .35], [793650, .37]]
+      },
+      std: { single: 16600, mfj: 33200 },
+      ssBase: 192300,
+      qbiThreshold: { single: 208325, mfj: 416650 }
+    }
+  };
+  var ADDL_MED = { single: 200000, mfj: 250000 };
+
+  function ordinaryTax(year, status, taxable) {
+    var b = TAX[year].bracket[status], tax = 0;
+    for (var i = 0; i < b.length; i++) {
+      var lo = b[i][0], hi = (i + 1 < b.length) ? b[i + 1][0] : Infinity;
+      if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * b[i][1];
+    }
+    return tax;
+  }
+
+  function reverse(input) {
+    var inp = input || {};
+    var year = YEARS.indexOf(+inp.year) >= 0 ? +inp.year : 2027;
+    var status = inp.status === "mfj" ? "mfj" : "single";
+    var Y = TAX[year];
+    var targetMode = inp.targetMode === "takehome" ? "takehome" : "salary";
+    var target = Math.max(0, num(inp.target, 80000));
+    var stateRate = clamp(num(inp.stateRate, 5), 0, 20) / 100;
+    var deferPct = clamp(num(inp.deferPct, 5), 0, 25) / 100;
+    var matchPct = clamp(num(inp.match401k, 4), 0, 25) / 100;
+    var healthPct = clamp(num(inp.healthPct, 10), 0, 60) / 100;
+    var expensePct = clamp(num(inp.expensePct, 5), 0, 60) / 100;
+    var billableHours = Math.max(1, num(inp.billableHours, 1800));
+    var qbiOn = inp.qbiOn !== false && inp.qbiOn !== "false";
+    var sstb = inp.sstb !== false && inp.sstb !== "false";
+    var addlThresh = ADDL_MED[status];
+    var qbiRange = status === "mfj" ? 100000 : 50000;
+
+    function w2Side(W) {
+      var defer = W * deferPct;
+      var match = W * matchPct;
+      var retire = defer + match;
+      var fica = 0.062 * Math.min(W, Y.ssBase) + 0.0145 * W + 0.009 * Math.max(0, W - addlThresh);
+      var fed = ordinaryTax(year, status, Math.max(0, W - defer - Y.std[status]));
+      var state = stateRate * Math.max(0, W - defer);
+      return {
+        gross: W, defer: defer, match: match, retire: retire, fica: fica,
+        fed: fed, state: state, net: W - defer - fica - fed - state
+      };
+    }
+
+    /* Solve the W-2 salary when the user starts from a take-home figure. */
+    var w2;
+    if (targetMode === "takehome") {
+      var hiW = Math.max(20000, target * 2);
+      var guardW = 0;
+      while (w2Side(hiW).net < target && guardW < 60) { hiW *= 2; guardW++; }
+      var loW = 0;
+      for (var i = 0; i < 90; i++) {
+        var midW = (loW + hiW) / 2;
+        if (w2Side(midW).net < target) loW = midW; else hiW = midW;
+      }
+      w2 = w2Side(hiW);
+    } else {
+      w2 = w2Side(target);
+    }
+
+    var health = w2.gross * healthPct;     /* the coverage the employer funds, priced on the 1099 side */
+    var retire = w2.retire;               /* the same retirement money, paid by the contractor out of fees */
+
+    function cSide(R) {
+      var expenses = R * expensePct;
+      var N = Math.max(0, R - expenses);
+      var seBase = N * 0.9235;
+      var se = 0.124 * Math.min(seBase, Y.ssBase) + 0.029 * seBase + 0.009 * Math.max(0, seBase - addlThresh);
+      var halfSE = se / 2;
+      var agi = Math.max(0, N - halfSE - health - retire);
+      var qbi = Math.max(0, N - halfSE - health - retire);
+      var taxableBefore = Math.max(0, agi - Y.std[status]);
+      /* IRC §199A(d)(3): a specified service business loses the deduction over a
+         $50,000 ($100,000 joint) range above the threshold amount. */
+      var qbiThr = Y.qbiThreshold[status];
+      var applicable = 1;
+      if (sstb) {
+        if (agi >= qbiThr + qbiRange) applicable = 0;
+        else if (agi > qbiThr) applicable = (qbiThr + qbiRange - agi) / qbiRange;
+      }
+      var qbiDed = qbiOn ? 0.20 * Math.min(qbi * applicable, taxableBefore) : 0;
+      var taxable = Math.max(0, taxableBefore - qbiDed);
+      var fed = ordinaryTax(year, status, taxable);
+      var state = stateRate * agi;
+      return {
+        revenue: R, expenses: expenses, netEarnings: N, seTax: se, halfSE: halfSE,
+        agi: agi, qbiDeduction: qbiDed, taxable: taxable, fed: fed, state: state,
+        health: health, retire: retire,
+        net: R - expenses - se - fed - state - health - retire
+      };
+    }
+
+    var hi = Math.max(40000, w2.gross * 2);
+    var guard = 0;
+    while (cSide(hi).net < w2.net && guard < 60) { hi *= 2; guard++; }
+    var lo = 0;
+    for (var j = 0; j < 100; j++) {
+      var mid = (lo + hi) / 2;
+      if (cSide(mid).net < w2.net) lo = mid; else hi = mid;
+    }
+    var c = cSide(hi);
+    c.hourly = c.revenue / billableHours;
+    c.daily = c.hourly * 8;
+    c.monthly = c.revenue / 12;
+
+    var hourlyW2 = w2.gross / 2080;                       /* the employee's paid-hour wage */
+    var grossUp = w2.gross > 0 ? c.revenue / w2.gross - 1 : 0;
+    var multiplier = w2.gross > 0 ? c.revenue / w2.gross : 0;
+    var rate = Math.max(0, num(inp.rate, 0));
+    var hoursAtRate = rate > 0 ? c.revenue / rate : 0;
+    var naiveRevenue = w2.gross * 1.0765;                 /* the "just add employer FICA" answer */
+
+    return {
+      year: year, status: status, targetMode: targetMode, target: target,
+      input: {
+        stateRate: stateRate, deferPct: deferPct, match401k: matchPct, healthPct: healthPct,
+        expensePct: expensePct, billableHours: billableHours, qbiOn: qbiOn, sstb: sstb, rate: rate
+      },
+      w2: w2,
+      c1099: c,
+      coverage: { health: health, retire: retire },
+      hourlyW2: hourlyW2,
+      grossUp: grossUp,
+      multiplier: multiplier,
+      naiveRevenue: naiveRevenue,
+      hoursAtRate: hoursAtRate,
+      qbiThreshold: Y.qbiThreshold[status],
+      qbiRange: qbiRange,
+      aboveQbiThreshold: c.agi > Y.qbiThreshold[status],
+      totalTaxW2: w2.fica + w2.fed + w2.state,
+      totalTaxC: c.seTax + c.fed + c.state,
+      /* the extra revenue each extra $100 of take-home needs, at this point */
+      extraPer100: reverseMarginal(cSide, w2.net, c.revenue, 100)
+    };
+  }
+
+  function reverseMarginal(cSide, baseNet, baseRevenue, step) {
+    var target = baseNet + step;
+    var hi = baseRevenue * 2 + 10000, lo = baseRevenue, guard = 0;
+    while (cSide(hi).net < target && guard < 40) { hi *= 2; guard++; }
+    for (var i = 0; i < 70; i++) {
+      var mid = (lo + hi) / 2;
+      if (cSide(mid).net < target) lo = mid; else hi = mid;
+    }
+    return (hi - baseRevenue) / step * 100;
+  }
+
   function money(n) {
     if (n === null || n === undefined || !isFinite(n)) return "—";
     return (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
@@ -187,7 +363,9 @@
   var api = {
     YEARS: YEARS, STATES: STATES, DEFAULTS: DEFAULTS, SS_BASE: SS_BASE,
     FUTA_BASE: FUTA_BASE, FUTA_GROSS: FUTA_GROSS, FUTA_MAX_CREDIT: FUTA_MAX_CREDIT,
-    compute: compute, sutaFor: sutaFor, money: money, money2: money2, pct: pct, clamp: clamp
+    TAX: TAX, ADDL_MED: ADDL_MED,
+    compute: compute, sutaFor: sutaFor, money: money, money2: money2, pct: pct, clamp: clamp,
+    reverse: reverse, ordinaryTax: ordinaryTax
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.LoodaW2 = api;

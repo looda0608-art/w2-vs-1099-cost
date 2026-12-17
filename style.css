@@ -170,3 +170,11 @@ footer a{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 canvas#exportCanvas{position:absolute;left:-9999px;top:0}
 @media print{.topbar,.actions,.toast{display:none}}
+
+/* reverse mode (target take-home → 1099 revenue) */
+.rev{display:grid;gap:16px;margin:16px 0 0}
+@media(min-width:980px){.rev{grid-template-columns:430px minmax(0,1fr)}}
+.rev .panel,.rev-out{min-width:0}
+.rev .big{font-size:clamp(30px,6vw,46px)}
+.rev .verdict-head .label{display:block}
+.rev .switch + .switch{margin-top:8px}
