@@ -122,7 +122,7 @@
       "<tr><td>Employer payroll taxes you avoid</td><td class=\"num\">" + money(r.totalEmployerTaxes) + "</td></tr>" +
       "<tr><td>Rate needed to match the employee's hourly take-home</td><td class=\"num\">" + money2(r.takeHomeEquivalentRate) + "/hr</td></tr>";
     $("contractorNote").textContent = "Self-employment tax is 15.3% of 92.35% of net earnings — about 14.13% of the fee, " +
-      "with the Social Security half capped at the wage base. The contractor also funds their own health cover, retirement and time off.";
+      "with the Social Security half capped at the wage base. The contractor also funds their own health coverage, retirement and time off.";
 
     $("stateTitle").textContent = "Unemployment insurance — " + r.state.name;
     $("stateNote").textContent = r.state.note || "Custom rate and wage base from your own rate notice.";
@@ -273,7 +273,7 @@
 
     var notes = [];
     notes.push({ kind: "info", text: "The add-7.65% shortcut says " + money(r.naiveRevenue) + ". It leaves " +
-      money(c.revenue - r.naiveRevenue) + " a year on the table, because it prices employer FICA and nothing else: no self-employment tax, no health cover, no match, no unbilled hours." });
+      money(c.revenue - r.naiveRevenue) + " a year on the table, because it prices employer FICA and nothing else: no self-employment tax, no health coverage, no match, no unbilled hours." });
     if (r.extraPer100 > 0) {
       notes.push({ kind: "info", text: "Beyond this point every extra $100 of take-home needs about " +
         money(r.extraPer100) + " of extra revenue, because the fee is taxed by self-employment tax and again by income tax." });
