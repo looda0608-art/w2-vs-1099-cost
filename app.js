@@ -332,10 +332,10 @@
     q.set("mode", mode);
     q.set("state", $("state").value);
     URL_FIELDS.forEach(function (f) { q.set(f, $(f).value); });
-    return location.origin + location.pathname + "?" + q.toString();
+    return location.origin + location.pathname + "#" + q.toString();
   }
   function loadUrl() {
-    var q = new URLSearchParams(location.search);
+    var q = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
     if (![...q.keys()].length) return false;
     if (q.get("year")) setRadio("year", q.get("year"));
     if (q.get("state")) $("state").value = q.get("state");

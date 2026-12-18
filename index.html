@@ -791,6 +791,24 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
 </section>
 
 <section class="wrap">
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>Method, basis date and change log</span><span class="b-sub">Tax year 2026–2027 · basis 2026-12-18</span></summary>
+  <div class="basis-b">
+<p><span class="b-k">What it uses</span>Employer-side costs are added on top of salary: FICA 7.65%, FUTA and the state SUTA rate and base you enter, workers' comp, health premium share, 401(k) match, paid time off, admin percentage and other load. The 1099 side is gross spend, so the comparison is spend against spend, not take-home against take-home.</p>
+<p><span class="b-k">Core formulas</span>The break-even contractor rate is the rate at which 1099 spend equals the true cost of the employee at the same hours.</p>
+<span class="b-f">W-2 true cost = salary + salary × (FICA 7.65% + SUTA + workers comp + admin + other)
+            + health premium share + 401(k) match + PTO cost
+1099 spend = rate × hours
+Break-even rate = W-2 true cost ÷ hours</span>
+<p><span class="b-k">Worked example</span>At the page defaults — $80,000 salary, CA, 2,080 hours, 55% contractor rate cap, 4% match, 20 PTO days — W-2 true cost is $100,147 (a 25.2% load), 1099 spend at $55/hr is $110,000, and break-even is $50.07 per contractor hour, a 1.30× multiplier.</p>
+<p><span class="b-k">Official sources</span><a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="noopener nofollow">IRS Topic 751 — Social Security and Medicare withholding rates</a> · <a href="https://www.dol.gov/agencies/whd/flsa" target="_blank" rel="noopener nofollow">DOL Wage and Hour — FLSA</a> · <a href="https://www.bls.gov/ecce/" target="_blank" rel="noopener nofollow">BLS Employer Costs for Employee Compensation</a></p>
+<ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; next-step handoff to the S-Corp calculator added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published</li></ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
 <!-- eat:start -->
 <aside class="eat" aria-label="About this tool">
   <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about.html">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b>Sources</b> IRS · CMS · US DOL public materials</span></p>
@@ -800,6 +818,11 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
 <!-- eat:end -->
 
 </section>
+
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
 
 <footer class="wrap">
   <p>
@@ -823,5 +846,9 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
 
 <script src="engine.js?v=20261217a"></script>
 <script src="app.js?v=20261217b"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"w2-vs-1099-cost","name":"W-2 vs 1099 실비용 비교","name_en":"W-2 vs 1099 cost","group":"미국 급여·근로","next":{"href":"/scorpswitch/","anchor":"dl.stats","label":"1099로 더 받는다면 S-Corp 전환까지","label_en":"If 1099 pays more, check the S-Corp election","map":"contractorRate*contractorHours>profitNum"}};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>
