@@ -20,32 +20,32 @@
   ok("FICA total", r.parts.fica, 6120);
   ok("CA SUTA on $7,000", r.parts.suta, 238);
   ok("CA training tax", r.parts.ett, 7);
-  ok("FUTA net of the limited credit", r.parts.futa, 420 - 238);
+  ok("FUTA at 6.0% less the full 5.4% credit (CA 2027, no reduction)", r.parts.futa, 420 - 378);
   ok("health insurance", r.parts.health, 8000);
   ok("401k match", r.parts.match, 3200);
   ok("workers comp", r.parts.comp, 800);
   ok("admin overhead", r.parts.admin, 1600);
-  ok("W-2 true cost", r.w2Total, 100147);
+  ok("W-2 true cost", r.w2Total, 100007);
   ok("contractor spend", r.contractor.total, 110000);
-  ok("break-even rate", r.breakEvenRate, 50.0735, 0.001);
+  ok("break-even rate", r.breakEvenRate, 50.0035, 0.001);
   ok("employee hourly rate", r.empHourly, 38.4615, 0.001);
-  ok("break-even multiplier", r.multiplier, 1.3019, 0.001);
+  ok("break-even multiplier", r.multiplier, 1.3001, 0.001);
   ok("W-2 is the cheaper option here", r.cheaper, "w2");
-  ok("difference", r.diff, -9853);
-  ok("employer load percent", r.loadPct, 25.18375, 0.001);
+  ok("difference", r.diff, -9993);
+  ok("employer load percent", r.loadPct, 25.00875, 0.001);
   ok("productive hours after PTO", r.productiveHours, 1920);
-  ok("cost per productive hour", r.effPerProductiveHour, 100147 / 1920, 0.01);
+  ok("cost per productive hour", r.effPerProductiveHour, 100007 / 1920, 0.01);
   ok("PTO value", r.ptoValue, 6153.846, 0.01);
-  ok("employer payroll taxes", r.totalEmployerTaxes, 6120 + 182 + 238 + 7, 0.01);
+  ok("employer payroll taxes", r.totalEmployerTaxes, 6120 + 42 + 238 + 7, 0.01);
 
   /* ------------------------------------------------------------ FUTA mechanics */
   var tx = E.compute({ year: 2027, state: "TX", salary: 80000, contractorRate: 55, contractorHours: 2000,
     healthPct: 0, match401k: 0, ptoDays: 0, workersComp: 0, adminPct: 0 });
   ok("TX SUTA on $9,000", tx.parts.suta, 9000 * 0.027);
-  ok("TX FUTA credit limited to what was paid on the first $7,000", tx.parts.futa, 420 - 7000 * 0.027, 0.01);
+  ok("TX FUTA keeps the full 5.4% credit", tx.parts.futa, 420 - 378, 0.01);
   var ny = E.compute({ year: 2027, state: "NY", salary: 80000, healthPct: 0, match401k: 0, ptoDays: 0, workersComp: 0, adminPct: 0 });
   ok("NY SUTA base 18,600", ny.parts.suta, 18600 * 0.041);
-  ok("NY FUTA net", ny.parts.futa, 420 - 7000 * 0.041);
+  ok("NY FUTA keeps the full 5.4% credit", ny.parts.futa, 420 - 378, 0.01);
 
   /* --------------------------------------------------------- Social Security cap */
   var high = E.compute({ year: 2027, state: "TX", salary: 250000, healthPct: 0, match401k: 0, ptoDays: 0, workersComp: 0, adminPct: 0 });
@@ -64,7 +64,14 @@
   var cu = E.compute({ year: 2027, state: "CUSTOM", customSutaRate: 5.4, customSutaBase: 12000, salary: 80000,
     healthPct: 0, match401k: 0, ptoDays: 0, workersComp: 0, adminPct: 0 });
   ok("custom SUTA rate applies", cu.parts.suta, 12000 * 0.054);
-  ok("a 5.4% rate restores the full FUTA credit", cu.parts.futa, 420 - 378, 0.01);
+  ok("a 5.4% rate gives the same full FUTA credit", cu.parts.futa, 420 - 378, 0.01);
+  var ca26 = E.compute({ year: 2026, state: "CA", salary: 80000,
+    healthPct: 10, match401k: 4, ptoDays: 20, workersComp: 1, adminPct: 2, contractorAdminPct: 0 });
+  ok("CA 2026 FUTA credit reduction adds 1.5 points (Schedule A)", ca26.parts.futa, 420 - 378 + 7000 * 0.015, 0.01);
+  ok("CA 2026 credit reduction amount", ca26.parts.creditReduction, 105, 0.01);
+  ok("CA 2026 W-2 true cost", ca26.w2Total, 100112, 0.01);
+  var ca27 = E.compute({ year: 2027, state: "CA", salary: 80000 });
+  ok("CA 2027 has no published credit reduction yet", ca27.parts.futa, 42, 0.01);
 
   /* ------------------------------------------------------------ contractor fee */
   var fee = E.compute({ year: 2027, state: "TX", salary: 80000, contractorRate: 60, contractorHours: 2000,

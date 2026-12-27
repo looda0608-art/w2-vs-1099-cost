@@ -74,10 +74,10 @@
       notes.push({ kind: "info", text: "The W-2 employee is cheaper once benefits are counted. The gap is " +
         money(Math.abs(r.diff)) + ", about " + pct(Math.abs(r.diff) / Math.max(1, r.contractor.total), 1) + " of the contractor spend." });
     }
-    if (r.parts.futa > 100) {
+    if (r.parts.futa > 42.5) {
       notes.push({ kind: "warn", text: "Federal unemployment tax is " + money(r.parts.futa) +
-        ", not the " + money(42) + " the 0.6% rule of thumb suggests: the 5.4% credit is limited to the " +
-        money(r.parts.sutaPaidOnFutaWages) + " of state unemployment tax you actually pay on those wages." });
+        " rather than the " + money(42) + " the 0.6% rule of thumb suggests: this state is on the federal " +
+        "credit-reduction list for " + r.input.year + ", so part of the 5.4% credit is lost (Form 940 Schedule A)." });
     }
     notes.push({ kind: "info", text: "Cost per productive hour: " + money2(r.effPerProductiveHour) +
       " against the nominal " + money2(r.empHourly) + ", because " + r.input.ptoDays + " PTO days leave " +
@@ -94,7 +94,7 @@
       ["Base pay / contractor fees", r.salary, r.contractor.base],
       ["Employer Social Security (6.2%)", r.parts.ss, 0],
       ["Employer Medicare (1.45%)", r.parts.med, 0],
-      ["FUTA (6.0% less the limited credit)", r.parts.futa, 0],
+      ["FUTA (6.0% less 5.4% credit + credit reduction)", r.parts.futa, 0],
       ["SUTA — " + r.state.name + " (" + r.state.rate + "% of " + money(r.state.base) + ")", r.parts.suta, 0],
       ["Employment training tax", r.parts.ett, 0],
       ["Health insurance", r.parts.health, 0],
@@ -353,7 +353,7 @@
       "Cheaper: " + (r.cheaper === "wash" ? "a wash" : r.cheaper === "contractor" ? "the 1099 contractor" : "the W-2 employee") +
         " by " + money(Math.abs(r.diff)),
       "Break-even " + money2(r.breakEvenRate) + "/hr (" + r.multiplier.toFixed(2) + "x of the employee wage)",
-      "Employer taxes " + money(r.totalEmployerTaxes) + ", FUTA " + money(r.parts.futa) + " after the limited credit",
+      "Employer taxes " + money(r.totalEmployerTaxes) + ", FUTA " + money(r.parts.futa) + " after the 5.4% credit and any credit reduction",
       "loodatools.com/w2-vs-1099-cost"
     ].join("\n");
   }

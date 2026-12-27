@@ -1,12 +1,12 @@
 # W-2 vs 1099 True Cost of a Hire Calculator (2026–2027)
 
-What does an employee really cost compared with a contractor? This tool adds the employer FICA, FUTA with the credit the state rate actually leaves, state unemployment, benefits and paid time off — and answers the two questions that decide the hire: the break-even contractor hourly rate, and the 1099 revenue that matches a W-2 take-home.
+What does an employee really cost compared with a contractor? This tool adds the employer FICA, FUTA at 6.0% less the full 5.4% credit (plus any federal credit-reduction add-back), state unemployment, benefits and paid time off — and answers the two questions that decide the hire: the break-even contractor hourly rate, and the 1099 revenue that matches a W-2 take-home.
 
 **Live tool:** https://loodatools.com/w2-vs-1099-cost/
 
 ## What it answers
 
-- **Employer payroll taxes** — 7.65% employer FICA up to the 2026 Social Security wage base ($184,500) and the 2027 base ($192,300), FUTA at 6.0% with the 5.4% credit limited to what was actually paid to the state, plus the state unemployment rate and wage base.
+- **Employer payroll taxes** — 7.65% employer FICA up to the 2026 Social Security wage base ($184,500) and the 2027 base ($192,300), FUTA at 6.0% less the full 5.4% credit, plus the Schedule A credit reduction where a state is listed (California 1.5% for 2026), plus the state unemployment rate and wage base.
 - **Benefits and overhead** — health premium share, 401(k) match, bonus, PTO and holidays priced as real cost per hour, not as a percentage guess.
 - **Side by side** — W-2 fully loaded cost against a 1099 rate, with the effective hourly cost of each and the gross-up percentage.
 - **Reverse mode** — the 1099 hourly or annual revenue that reproduces a target W-2 salary or a target take-home, including the contractor's own self-employment tax, health insurance and unpaid time off.

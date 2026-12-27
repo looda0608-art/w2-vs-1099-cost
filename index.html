@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LoodaTools">
 <meta property="og:title" content="W-2 vs 1099 True Cost Calculator 2026: Break-Even Contractor Rate by State">
-<meta property="og:description" content="Employer FICA, FUTA with the credit the state rate actually buys, state unemployment, benefits and PTO against a contractor rate, with the break-even multiplier.">
+<meta property="og:description" content="Employer FICA, FUTA at 6.0% less the full 5.4% credit plus any federal credit-reduction add-back, state unemployment, benefits and PTO against a contractor rate, with the break-even multiplier.">
 <meta property="og:url" content="https://loodatools.com/w2-vs-1099-cost/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://loodatools.com/w2-vs-1099-cost/og.png">
@@ -36,7 +36,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "description": "Computes the full annual employer cost of a W-2 employee for tax year 2026 or 2027 — employer Social Security up to the wage base, Medicare, FUTA with the credit limited to the state contributions actually paid, state unemployment on the 2026 or 2027 taxable wage base, health insurance, 401(k) match, workers compensation, payroll overhead and paid time off — against the total spend on a 1099 contractor, with the break-even contractor hourly rate and multiplier.",
+      "description": "Computes the full annual employer cost of a W-2 employee for tax year 2026 or 2027 — employer Social Security up to the wage base, Medicare, FUTA at 6.0% less the full 5.4% credit plus any federal credit-reduction add-back, state unemployment on the 2026 or 2027 taxable wage base, health insurance, 401(k) match, workers compensation, payroll overhead and paid time off — against the total spend on a 1099 contractor, with the break-even contractor hourly rate and multiplier.",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
@@ -47,7 +47,7 @@
       },
       "featureList": [
         "Employer FICA 7.65% with the Social Security wage base $184,500 (2026) and $192,300 (2027)",
-        "FUTA 6.0% on the first $7,000 with the credit limited to the state contributions paid",
+        "FUTA 6.0% on the first $7,000 less the 5.4% credit, plus the 2026 California credit reduction (1.5 points)",
         "State unemployment for CA, TX, NY, FL, WA, MA and NJ on 2026 and 2027 wage bases",
         "Health, 401(k) match, workers compensation, payroll overhead and PTO",
         "Break-even contractor hourly rate and multiplier",
@@ -89,7 +89,7 @@
           "name": "Why is FUTA not simply 0.6%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The gross FUTA rate is 6.0% on the first $7,000, and the 5.4% credit is available only to the extent you actually paid state unemployment contributions. A new employer in California at 3.4% pays $238 of state tax on those wages and therefore keeps a credit of $238, not $378, so the federal unemployment tax is $182 rather than $42. Payroll software often assumes the full credit because most established employers do pay more than 5.4%, which is why new employers are surprised."
+            "text": "The gross FUTA rate is 6.0% on the first $7,000, and the credit is a flat 5.4% at any state rate as long as your state contributions are paid on time, so the normal net rate is 0.6% — $42 at a full $7,000 of wages. What raises it is a federal credit reduction: in a state with an outstanding federal loan (California is on the 2026 Schedule A list at 1.5%) the credit falls by 1.5 points, so a California employer pays $147 for 2026. Payroll software often misses that add-back, which is why a California employer is surprised."
           }
         },
         {
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <p class="lede">
     A salary is the smallest part of what an employee costs, and a contractor rate is the largest part of what a
     contractor costs. This page puts the two side by side with the figures that actually differ: employer FICA up
-    to the Social Security wage base, FUTA with the credit your state rate really buys, state unemployment on its
+    to the Social Security wage base, FUTA at 6.0% less the full 5.4% credit plus any credit-reduction add-back, state unemployment on its
     own wage base, health insurance, the 401(k) match, workers compensation, payroll overhead and the hours that
     paid time off removes. Then it gives you the break-even contractor rate.
   </p>
@@ -641,19 +641,22 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <p>
     Two ideas make this different from the usual "add 30% for benefits" rule. The first is that each payroll tax has
     its own wage base, so a $250,000 employee costs almost the same in unemployment tax as a $40,000 one. The
-    second is that the FUTA credit depends on what you actually pay your state, which is why a new employer pays
-    more federal unemployment tax than the 0.6% figure everyone quotes.
+    second is that the FUTA credit is cut in a federal credit-reduction state — California pays 1.5 points more for
+    2026 — which is when an employer pays more federal unemployment tax than the 0.6% figure everyone quotes.
   </p>
 
   <h3>1 · Employer payroll taxes</h3>
   <div class="formula">Social Security = 6.2% × min(salary, wage base)        wage base $184,500 (2026) / $192,300 (2027)
 Medicare        = 1.45% × salary  (no cap, and no 0.9% on the employer side)
 SUTA            = state rate × min(salary, state wage base)
-FUTA            = 6.0% × min(salary, $7,000) − min(SUTA paid on those wages, 5.4% × $7,000)</div>
+FUTA            = 6.0% × min(salary, $7,000) − 5.4% × min(salary, $7,000) + credit reduction
+                  credit reduction = 1.5% × wages in CA (2026); 0 in every other state</div>
   <p>
-    The FUTA line is the one most calculators get wrong. The 5.4% credit is limited to the state contributions you
-    actually paid, so a California new employer at 3.4% keeps a $238 credit and pays $182 of federal unemployment
-    tax, not $42. Raise the state rate to 5.4% through the custom option and the federal figure drops to $42.</p>
+    The FUTA line is the one most calculators get wrong. The 5.4% credit does not shrink with your state rate: paid
+    on time, a California new employer at 3.4% still gets the full $378 credit and pays $42. What changes it is the
+    federal credit reduction — California is on the 2026 Schedule A list at 1.5%, so the credit drops by $105 and the
+    tax is $147. The 2027 reduction has not been published yet, so the tool shows $42 for 2027 and adds the
+    reduction only where a year is listed.</p>
 
   <h3>2 · Benefits and overhead</h3>
   <div class="formula">health, 401(k) match, workers' comp, payroll overhead, other levies
@@ -721,7 +724,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
       <thead><tr><th scope="col">Question</th><th scope="col">Simple "add 7.65%" calculators</th><th scope="col">LoodaTools</th></tr></thead>
       <tbody>
         <tr><td>Employer payroll taxes</td><td>7.65% of salary, flat</td><td>6.2% up to the Social Security wage base, 1.45% Medicare, FUTA and SUTA on their own wage bases</td></tr>
-        <tr><td>FUTA</td><td>0.6% assumed</td><td>6.0% less the credit your state rate actually buys — $182, not $42, for a new California employer</td></tr>
+        <tr><td>FUTA</td><td>0.6% assumed</td><td>6.0% less the full 5.4% credit plus the federal credit reduction — $147 for a California employer in 2026, $42 elsewhere</td></tr>
         <tr><td>Benefits</td><td>"Add 30% for benefits"</td><td>Health, 401(k) match, workers' compensation and payroll overhead as separate lines you control</td></tr>
         <tr><td>Paid time off</td><td>Added again on top of salary</td><td>Treated as inside the salary; shown as productive hours and the cost per productive hour</td></tr>
         <tr><td>Contractor side</td><td>The fee, full stop</td><td>Self-employment tax on 92.35% of net earnings, the half-SE deduction, QBI and the contractor's own health coverage and retirement</td></tr>
@@ -746,12 +749,13 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
   <p>
     California, 2027, an $80,000 salary and a contractor at $55 an hour for 2,000 hours. Employer Social Security
     is $4,960 and Medicare $1,160. State unemployment is $238 on the $7,000 base plus $7 of training tax, and the
-    federal unemployment tax is $182 because the 5.4% credit is limited to the $238 the state actually received.
+    federal unemployment tax is $42: the full 5.4% credit applies because California's 2026 credit reduction does
+    not apply to 2027 (it has not been published yet).
     Health at 10% adds $8,000, the 4% match $3,200, workers' compensation $800 and payroll overhead $1,600.
-    <strong>The W-2 employee costs $100,147.</strong>
+    <strong>The W-2 employee costs $100,007.</strong>
   </p>
   <p>
-    The contractor costs <strong>$110,000</strong> — $9,853 more. The break-even is $50.07 an hour, a 1.30x
+    The contractor costs <strong>$110,000</strong> — $9,993 more. The break-even is $50.00 an hour, a 1.30x
     multiplier on the $38.46 the employee earns per paid hour. And $55 an hour only looks generous from the
     contractor's side until the self-employment tax lands: on $110,000 of fees that is $15,543 they pay
     before income tax, which is why the same take-home needs about $44.79 an hour plus their own benefits.
@@ -763,7 +767,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
   <details><summary>What is a normal break-even contractor multiplier?</summary>
     <p>With typical US benefits — health insurance near 10% of salary, a 4% 401(k) match, workers compensation and a few percent of payroll overhead — the break-even lands between 1.20x and 1.35x of the employee's hourly wage. Add a richer health plan, a bigger match or a high workers-compensation class and it climbs toward 1.45x. A contractor charging 30% more per hour than an employee earns is usually cost-neutral, not expensive.</p></details>
   <details><summary>Why is FUTA not simply 0.6%?</summary>
-    <p>The gross FUTA rate is 6.0% on the first $7,000, and the 5.4% credit is available only to the extent you actually paid state unemployment contributions. A new employer in California at 3.4% pays $238 of state tax on those wages and therefore keeps a credit of $238, not $378, so the federal unemployment tax is $182 rather than $42. Payroll software often assumes the full credit because most established employers do pay more than 5.4%, which is why new employers are surprised.</p></details>
+    <p>The gross FUTA rate is 6.0% on the first $7,000, and the credit is a flat 5.4% at any state rate as long as your state contributions are paid on time, so the normal net rate is 0.6% — $42 at a full $7,000 of wages. What raises it is a federal credit reduction: in a state with an outstanding federal loan (California is on the 2026 Schedule A list at 1.5%) the credit falls by 1.5 points, so a California employer pays $147 for 2026. Payroll software often misses that add-back, which is why a California employer is surprised.</p></details>
   <details><summary>Why isn't paid time off added on top of salary?</summary>
     <p>A salary already pays for the PTO days, so adding them again would double count. What PTO really does is shrink the hours you get for that money: 2,080 paid hours minus 20 days of PTO is 1,920 productive hours, which raises the effective cost per productive hour. This calculator shows that number and the cash value of the PTO instead.</p></details>
   <details><summary>Does this include the contractor's own taxes?</summary>
@@ -802,7 +806,7 @@ QBI        = 20% × the lesser of QBI and taxable income before it, phased out f
             + health premium share + 401(k) match + PTO cost
 1099 spend = rate × hours
 Break-even rate = W-2 true cost ÷ hours</span>
-<p><span class="b-k">Worked example</span>At the page defaults — $80,000 salary, CA, 2,080 hours, 55% contractor rate cap, 4% match, 20 PTO days — W-2 true cost is $100,147 (a 25.2% load), 1099 spend at $55/hr is $110,000, and break-even is $50.07 per contractor hour, a 1.30× multiplier.</p>
+<p><span class="b-k">Worked example</span>At the page defaults — $80,000 salary, CA (2027), 2,080 hours, 55% contractor rate cap, 4% match, 20 PTO days — W-2 true cost is $100,007 (a 25.0% load), 1099 spend at $55/hr is $110,000, and break-even is $50.00 per contractor hour, a 1.30× multiplier.</p>
 <p><span class="b-k">Official sources</span><a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="noopener nofollow">IRS Topic 751 — Social Security and Medicare withholding rates</a> · <a href="https://www.dol.gov/agencies/whd/flsa" target="_blank" rel="noopener nofollow">DOL Wage and Hour — FLSA</a> · <a href="https://www.bls.gov/ecce/" target="_blank" rel="noopener nofollow">BLS Employer Costs for Employee Compensation</a></p>
 <ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; next-step handoff to the S-Corp calculator added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published</li></ul>
   </div>
@@ -828,9 +832,9 @@ Break-even rate = W-2 true cost ÷ hours</span>
 <footer class="wrap">
   <p>
     <strong>Disclaimer.</strong> Educational estimate, not tax, legal, HR or accounting advice. It models employer
-    FICA, FUTA with the credit limited to the state contributions paid, the published new-employer state
-    unemployment rate and wage base, and the benefit percentages you enter. It does not model experience rating,
-    credit-reduction states, local payroll taxes, the federal work-opportunity credit, retirement plan testing,
+    FICA, FUTA at 6.0% less the full 5.4% credit plus any federal credit-reduction add-back (CA 2026), the
+    published new-employer state unemployment rate and wage base, and the benefit percentages you enter. It does
+    not model experience rating, other credit-reduction states, local payroll taxes, the federal work-opportunity credit, retirement plan testing,
     health-plan renewal timing or the contractor's own pricing. Reverse mode adds a flat state income tax rate, a
     standard or itemised deduction and the 20% QBI deduction with the specified service business phase-out; it
     does not model state brackets, city tax, the additional Medicare tax thresholds by household, self-employment
@@ -838,7 +842,7 @@ Break-even rate = W-2 true cost ÷ hours</span>
     notice, the state rate notice and Form 940 are the authority on what you owe. Worker classification is a legal
     determination.
   </p>
-  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
+  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/about/">about</a> · <a href="https://loodatools.com/privacy/">privacy</a> · <a href="https://loodatools.com/terms/">terms</a> · <a href="https://loodatools.com/contact/">contact</a></p>
 </footer>
 </main>
 

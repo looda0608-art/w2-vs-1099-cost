@@ -4,8 +4,9 @@
  * Primary sources:
  *   Social Security wage base $184,500 (2026) / $192,300 (2027), rates 6.2% / 1.45%
  *        : SSA cost-of-living notice, 91 FR 67380 (2026-10-26); IRS Pub. 15
- *   FUTA 6.0% on the first $7,000 with a credit limited to the state contributions
- *   actually paid, capped at 5.4% : IRC §3301, §3302; Form 940 Schedule A instructions
+ *   FUTA 6.0% on the first $7,000 less the full 5.4% credit (§3302(a)(1) + (b)) at any
+ *   assigned state rate paid on time, plus the Schedule A credit reduction where a state
+ *   is listed (CA 2026: 1.5%) : IRC §3301, §3302; Form 940 Schedule A; DOL credit-reduction list (Nov 2026)
  *   State unemployment, 2026 taxable wage base and new-employer rate
  *        : state agency pages and the DOL July 2026 Significant Provisions table —
  *          CA 3.4% / $7,000 (+0.1% ETT), FL 2.7% / $7,000, TX 2.7% / $9,000,
@@ -23,6 +24,9 @@
   var SS_BASE = { 2026: 184500, 2027: 192300 };
   var SS_RATE = 0.062, MEDICARE_RATE = 0.0145;
   var FUTA_GROSS = 0.06, FUTA_BASE = 7000, FUTA_MAX_CREDIT = 0.054;
+  /* Form 940 Schedule A credit reductions (federal loan states). DOL credit-reduction list,
+     November 2026: California 1.5% for 2026. 2027 has not been published yet. */
+  var FUTA_CREDIT_REDUCTION = { CA: { 2026: 0.015 } };
 
   var STATES = {
     CA: {
@@ -108,8 +112,11 @@
     var futaWages = Math.min(salary, FUTA_BASE);
     var sutaPaidOnFutaWages = futaWages * rate;   // every state base here is at least the $7,000 FUTA base
     var sutaTax = salary > 0 ? Math.min(salary, suta.base) * rate : 0;
-    var futaCredit = Math.min(sutaPaidOnFutaWages, futaWages * FUTA_MAX_CREDIT);
-    var futa = futaWages * FUTA_GROSS - futaCredit;
+    /* §3302(a)(1) + (b): the 5.4% credit is available at any assigned state rate when the
+       contributions are paid on time; only a Schedule A credit reduction adds tax back. */
+    var futaCredit = futaWages * FUTA_MAX_CREDIT;
+    var creditReduction = futaWages * ((FUTA_CREDIT_REDUCTION[stateKey] || {})[year] || 0);
+    var futa = futaWages * FUTA_GROSS - futaCredit + creditReduction;
     var ett = (suta.ett || 0) * Math.min(salary, suta.base);
 
     var health = salary * clamp(num(inp.healthPct, 0), 0, 60) / 100;
@@ -158,7 +165,7 @@
       parts: {
         ss: ss, med: med, fica: fica, futa: futa, suta: sutaTax, ett: ett,
         health: health, match: match, comp: comp, admin: admin, other: other,
-        futaCredit: futaCredit, sutaPaidOnFutaWages: sutaPaidOnFutaWages
+        futaCredit: futaCredit, creditReduction: creditReduction, sutaPaidOnFutaWages: sutaPaidOnFutaWages
       },
       w2Total: w2Total,
       contractor: { rate: cRate, hours: cHours, base: cBase, admin: cAdmin, total: cTotal },
@@ -363,6 +370,7 @@
   var api = {
     YEARS: YEARS, STATES: STATES, DEFAULTS: DEFAULTS, SS_BASE: SS_BASE,
     FUTA_BASE: FUTA_BASE, FUTA_GROSS: FUTA_GROSS, FUTA_MAX_CREDIT: FUTA_MAX_CREDIT,
+    FUTA_CREDIT_REDUCTION: FUTA_CREDIT_REDUCTION,
     TAX: TAX, ADDL_MED: ADDL_MED,
     compute: compute, sutaFor: sutaFor, money: money, money2: money2, pct: pct, clamp: clamp,
     reverse: reverse, ordinaryTax: ordinaryTax
